@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the number of admissible $n\\times 5$ arrays defined below.",
+      "id": "literal-count",
+      "lean_fragment": "noncomputable def HardinA233171.count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 5 → Fin 6 =>\n    HardinA233171.legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Index rows by $0,\\ldots,n-1$ and columns by $0,\\ldots,4$, and require the upper-left entry to be zero.",
+      "id": "first-cell",
+      "lean_fragment": "def HardinA233171.legal {n : ℕ} (A : Fin n × Fin 5 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A constrained pair of cells consists of horizontal neighbours $(i,j),(i,j+1)$, diagonal neighbours $(i,j),(i+1,j+1)$ or antidiagonal neighbours $(i,j+1),(i+1,j)$, with both cells inside the array. Their entries $u,v$ must satisfy $u\\ne v$ and $u+v\\ne 5$. Vertical neighbours are unrestricted.",
+      "id": "horizontal-bonds",
+      "lean_fragment": "def HardinA233171.rowLegal (c : Fin 5 → Fin 6) : Prop :=\n  ∀ j : Fin 4, c j.castSucc ≠ c j.succ ∧\n    (c j.castSucc).val + (c j.succ).val ≠ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A constrained pair of cells consists of horizontal neighbours $(i,j),(i,j+1)$, diagonal neighbours $(i,j),(i+1,j+1)$ or antidiagonal neighbours $(i,j+1),(i+1,j)$, with both cells inside the array. Their entries $u,v$ must satisfy $u\\ne v$ and $u+v\\ne 5$. Vertical neighbours are unrestricted.",
+      "id": "diagonal-bonds",
+      "lean_fragment": "def HardinA233171.bonds (c d : Fin 5 → Fin 6) : Prop :=\n  ∀ j : Fin 4,\n    (c j.castSucc ≠ d j.succ ∧ (c j.castSucc).val + (d j.succ).val ≠ 5) ∧\n    (c j.succ ≠ d j.castSucc ∧ (c j.succ).val + (d j.castSucc).val ≠ 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In row-major order (left to right within each row, then top to bottom), every occurrence of $2$, $3$ or $4$ must be preceded by a $1$, and every occurrence of $3$ must be preceded by a $2$. A colour may be absent.",
+      "id": "row-major-normalization",
+      "lean_fragment": "def HardinA233171.prior {n : ℕ} (f : Fin n → Fin 5 → Fin 6)\n    (i : Fin n) (j : Fin 5) (d : Fin 6) : Prop :=\n  ∃ r k, (r < i ∨ r = i ∧ k < j) ∧ f r k = d\n\ndef HardinA233171.normal {n : ℕ} (s : Bool × Bool)\n    (f : Fin n → Fin 5 → Fin 6) : Prop :=\n  ∀ i j, ((f i j = 2 ∨ f i j = 3 ∨ f i j = 4) →\n      s.1 = true ∨ HardinA233171.prior f i j 1) ∧\n    (f i j = 3 → s.2 = true ∨ HardinA233171.prior f i j 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Hardin's empirical recurrence for every integer $n\\geq 8$:",
+      "id": "height-range",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (HardinA233171.count (n + 8) : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\begin{aligned}a(n)={}&480a(n-1)-60416a(n-2)+1966080a(n-3)\\\\&+22020096a(n-4)-1845493760a(n-5)\\\\&+22548578304a(n-6)-68719476736a(n-7).\\end{aligned}$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (HardinA233171.count (n + 8) : ℤ) =\n      480 * HardinA233171.count (n + 7) -\n      60416 * HardinA233171.count (n + 6) +\n      1966080 * HardinA233171.count (n + 5) +\n      22020096 * HardinA233171.count (n + 4) -\n      1845493760 * HardinA233171.count (n + 3) +\n      22548578304 * HardinA233171.count (n + 2) -\n      68719476736 * HardinA233171.count (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f1451e8ebfe0cc0fbb52542f1540d7ae26f9eb1a",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the literal finite count of normalized six-colour arrays and states its signed recurrence at every height starting at eight.",
+      "credit": "R. H. Hardin authored the OEIS A233171 entry dated December 5, 2013. The fixed TrureTuring declaration HardinA233171DiagonalStrip.result proves the recurrence.",
+      "motivation": "The first seven positive-height counts and the empirical recurrence specify the full five-column sequence.",
+      "statement": "For each positive integer $n$, let $a(n)$ be the number of admissible $n\\times 5$ arrays defined below. Prove Hardin's empirical recurrence for every integer $n\\geq 8$:\n\n$$\\begin{aligned}a(n)={}&480a(n-1)-60416a(n-2)+1966080a(n-3)\\\\&+22020096a(n-4)-1845493760a(n-5)\\\\&+22548578304a(n-6)-68719476736a(n-7).\\end{aligned}$$",
+      "title": "Hardin's OEIS A233171 recurrence for five-column diagonal pair-exclusion arrays"
+    },
+    "zh": {
+      "contribution": "目标直接计数满足水平及两个对角方向相邻限制的归一化六色数组，并陈述从第八项起成立的整数递推等式。",
+      "credit": "R. H. Hardin 于 2013 年 12 月 5 日署名 OEIS A233171 条目。TrureTuring 的固定声明 HardinA233171DiagonalStrip.result 证明了该递推。",
+      "motivation": "经验递推式由前七个正行数的计数确定此后所有五列数组的计数。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下述条件的 $n\\times 5$ 数组数目。证明 Hardin 给出的经验递推式对每个整数 $n\\geq 8$ 都成立：\n\n$$\\begin{aligned}a(n)={}&480a(n-1)-60416a(n-2)+1966080a(n-3)\\\\&+22020096a(n-4)-1845493760a(n-5)\\\\&+22548578304a(n-6)-68719476736a(n-7).\\end{aligned}$$",
+      "title": "Hardin 的 OEIS A233171 五列对角互补色排斥数组递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-131749-EFEC-HardinA233171FiveColumnDiagonalRecurrence",
+  "review_scope": {
+    "boundary_cases": "Adjacent columns never wrap. Diagonal checks require a successor row, and height eight is the first height with seven positive lagged heights.",
+    "correspondence": {
+      "conclusion": "The integer equality with the seven source coefficients holds for every integer height m at least eight.",
+      "correspondence": "Fin indices realize the grid and its strict row-major order. The Finset cardinality is the literal count and setting m = n + 8 identifies every source lag.",
+      "definitions": "At positive height m the grid consists of m rows and five columns, with colour values zero through five, and a(m) is the number of legal arrays.",
+      "hypotheses": "The upper-left value is zero, equal and complementary colours are forbidden on horizontal and both diagonal bonds, and the row-major precedences apply at each occurrence.",
+      "reviewer": "site-review-lpHqrbH80m4bYgJk-LImM-DuCVtoXIvgUpdgHQy5o-c",
+      "scope": "The obligation concerns only the A233171 width-five recurrence. The A233170 and A233172 formulas concern their own widths and have separate permanent records.",
+      "source_statement": "The NAME gives the literal normalized width-five array count, OFFSET 1,1 supplies the first index, and FORMULA gives the empirical seven-lag equality."
+    },
+    "dependencies": "The target uses Mathlib finite functions and Finset cardinality with local predicates. The separate Solution.lean cites the fixed TrureTuring theorem for its proof.",
+    "domains": "Positive source heights correspond to the positive inputs of a. Colours are Fin 6, and the signed recurrence is an equality in the integers.",
+    "nonvacuity": "The OEIS data exhibit positive counts. Repeating the example row 0 1 2 4 2 yields legal arrays of every positive height because the vertical direction is unrestricted.",
+    "preparer": "site-publication-f1451e8ebfe0cc0fbb52542f1540d7ae26f9eb1a",
+    "reviewer": "site-review-lpHqrbH80m4bYgJk-LImM-DuCVtoXIvgUpdgHQy5o-c",
+    "source_sha256": "050ec457cde3a11e200fd1e9d27048b6dad5b4d100067ee5b020f8879d1edfdb",
+    "target_digest": "82994c34db7653978edf89c11646baba670d0af8013fd6f27c9ff3cdcb4ef28b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A233171, NAME and OFFSET (1,1) define the normalized array count. FORMULA gives the order-seven recurrence labeled “Empirical”. AUTHOR credits R. H. Hardin, Dec 05 2013.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited as the author of OEIS A233171, dated December 5, 2013. Its FORMULA is explicitly empirical. TrureTuring's fixed Lean declaration D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233171DiagonalStrip.result proves the entire order-seven recurrence for the literal normalized counts at every height at least eight.",
+    "revision": "f1451e8ebfe0cc0fbb52542f1540d7ae26f9eb1a",
+    "sha256": "050ec457cde3a11e200fd1e9d27048b6dad5b4d100067ee5b020f8879d1edfdb"
+  },
+  "source_digest": "050ec457cde3a11e200fd1e9d27048b6dad5b4d100067ee5b020f8879d1edfdb",
+  "sources": {
+    "README.md": {
+      "sha256": "050ec457cde3a11e200fd1e9d27048b6dad5b4d100067ee5b020f8879d1edfdb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef HardinA233171.prior {n : ℕ} (f : Fin n → Fin 5 → Fin 6)\n    (i : Fin n) (j : Fin 5) (d : Fin 6) : Prop :=\n  ∃ r k, (r < i ∨ r = i ∧ k < j) ∧ f r k = d\n\ndef HardinA233171.normal {n : ℕ} (s : Bool × Bool)\n    (f : Fin n → Fin 5 → Fin 6) : Prop :=\n  ∀ i j, ((f i j = 2 ∨ f i j = 3 ∨ f i j = 4) →\n      s.1 = true ∨ HardinA233171.prior f i j 1) ∧\n    (f i j = 3 → s.2 = true ∨ HardinA233171.prior f i j 2)\n\ndef HardinA233171.rowLegal (c : Fin 5 → Fin 6) : Prop :=\n  ∀ j : Fin 4, c j.castSucc ≠ c j.succ ∧\n    (c j.castSucc).val + (c j.succ).val ≠ 5\n\ndef HardinA233171.bonds (c d : Fin 5 → Fin 6) : Prop :=\n  ∀ j : Fin 4,\n    (c j.castSucc ≠ d j.succ ∧ (c j.castSucc).val + (d j.succ).val ≠ 5) ∧\n    (c j.succ ≠ d j.castSucc ∧ (c j.succ).val + (d j.castSucc).val ≠ 5)\n\ndef HardinA233171.legal {n : ℕ} (A : Fin n × Fin 5 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n    (∀ i, HardinA233171.rowLegal (fun j => A (i, j))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n),\n      HardinA233171.bonds (fun j => A (i, j))\n        (fun j => A (⟨i.val + 1, h⟩, j))) ∧\n    HardinA233171.normal (false, false) (fun i j => A (i, j))\n\nnoncomputable def HardinA233171.count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 5 → Fin 6 =>\n    HardinA233171.legal A)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (HardinA233171.count (n + 8) : ℤ) =\n      480 * HardinA233171.count (n + 7) -\n      60416 * HardinA233171.count (n + 6) +\n      1966080 * HardinA233171.count (n + 5) +\n      22020096 * HardinA233171.count (n + 4) -\n      1845493760 * HardinA233171.count (n + 3) +\n      22548578304 * HardinA233171.count (n + 2) -\n      68719476736 * HardinA233171.count (n + 1)\n",
+    "state": "preparing",
+    "target_digest": "82994c34db7653978edf89c11646baba670d0af8013fd6f27c9ff3cdcb4ef28b"
+  },
+  "target_id": "proposition"
+}

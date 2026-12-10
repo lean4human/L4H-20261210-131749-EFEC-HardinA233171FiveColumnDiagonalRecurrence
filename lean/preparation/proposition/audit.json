@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Height one has a single row of five cells. Height zero is outside the source indexing.",
+      "clause": "literal-count",
+      "conclusion": "The cardinality of the filtered universe counts each normalized array exactly once.",
+      "definitions": "Fin n gives the rows, Fin 5 the five columns and Fin 6 the natural colour values zero through five.",
+      "dependencies": "The declaration uses the finite function space and a classical decision for the local legal predicate.",
+      "hypotheses": "The count includes exactly the arrays that satisfy the anchored corner, bond and row-major clauses.",
+      "nonvacuity": "The OEIS example includes legal arrays at height two and its data start with a(1) = 36.",
+      "quantifiers": "At each positive height, a(n) counts all functions on the finite grid that satisfy the same legality predicate.",
+      "scope_and_credit": "This is Hardin's OEIS NAME and OFFSET count at width five of the A233174 table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height one the corner is still present. In the height-zero extension the existential is false.",
+      "clause": "first-cell",
+      "conclusion": "The first conjunct of legal fixes the top-left colour to zero for every counted array.",
+      "definitions": "Natural index value zero identifies the unique first row and Fin 5 supplies the first column index zero.",
+      "dependencies": "The corner condition uses Fin indices and the first conjunct of the local legal predicate.",
+      "hypotheses": "The domain of the source count has positive height, so the required top-left grid position exists.",
+      "nonvacuity": "The displayed OEIS height-two examples have zero in the first cell of the first row.",
+      "quantifiers": "Every counted array has a row index with value zero and the column-zero entry in that row is zero.",
+      "scope_and_credit": "The zero anchor comes from Hardin's NAME and applies to the same five-column literal count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last horizontal pair consists of columns three and four. A height-one array still has four horizontal pairs.",
+      "clause": "horizontal-bonds",
+      "conclusion": "The two conjuncts require distinct endpoint values and a natural sum different from five on each horizontal pair.",
+      "definitions": "Fin 4 castSucc and succ index the consecutive columns j and j+1 in the same width-five row.",
+      "dependencies": "The universal row binder in legal invokes rowLegal. The value projections give natural addition.",
+      "hypotheses": "For two values u and v in zero through five, the forbidden complement v = 5 − u is equivalent to u+v = 5.",
+      "nonvacuity": "The example row 0 1 2 4 2 has unequal adjacent values with adjacent sums 1, 3, 6 and 6.",
+      "quantifiers": "Legal applies rowLegal to every row, and its Fin 4 binder ranges over all four horizontal pairs in a row.",
+      "scope_and_credit": "Hardin's NAME supplies the horizontal prohibition on equal and complementary colours.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last row has no successor, width-five endpoints stay within columns zero through four, and height one has no diagonal pairs.",
+      "clause": "diagonal-bonds",
+      "conclusion": "Both signs of diagonal adjacency forbid equality and complementary values. Vertical adjacency is unrestricted.",
+      "definitions": "In each adjacent row pair, bonds checks (j,j+1) and (j+1,j) as top and bottom column indices.",
+      "dependencies": "Target.lean lines 25–27 invoke bonds between row i and row i+1 using the bound i+1<n.",
+      "hypotheses": "Legal supplies the condition that the second row stays inside the grid. Both diagonal pairs carry the same colour constraints.",
+      "nonvacuity": "The OEIS height-two examples include diagonal pairs. Repeating the legal example row also satisfies both diagonal checks.",
+      "quantifiers": "For every row with a successor, both diagonal pairs are checked for each of the four consecutive column pairs.",
+      "scope_and_credit": "The two directions are Hardin's diagonal and antidiagonal in A233171, at fixed width five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first cell the prior predicate has no witness. At the start of a later row any earlier row can supply one.",
+      "clause": "row-major-normalization",
+      "conclusion": "Each 2, 3 or 4 requires a preceding 1, and each 3 also requires a preceding 2. Colours may be absent.",
+      "definitions": "The prior predicate expresses strict row-major order by comparing rows first and then columns within a row.",
+      "dependencies": "The final conjunct of legal invokes normal with both flags false. Normal uses prior for each implication.",
+      "hypotheses": "Both initial flags are false in legal, so a preceding 1 or 2 must occur in the actual array.",
+      "nonvacuity": "The example row 0 1 2 4 2 has an earlier 1 for every 2 and 4, with 3 and 5 absent in that row.",
+      "quantifiers": "Each cell is checked. The required earlier occurrence may be in any column of an earlier row or a smaller column in the same row.",
+      "scope_and_credit": "The precedence requirements express Hardin's normalized count of colour assignments without an orbit multiplier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At shift index zero the equality relates a(8) to a(7) through a(1). Height seven would reach a(0).",
+      "clause": "height-range",
+      "conclusion": "The Lean universal proposition covers the full indicated range including the first admissible recurrence height.",
+      "definitions": "For a source height m, set m = n + 8. The lagged values m−1 through m−7 are n+7 through n+1.",
+      "dependencies": "This range follows by combining the source OFFSET and largest lag. The target instantiates the literal count at those heights.",
+      "hypotheses": "OEIS OFFSET sets the first defined count at one. The seven backward lags therefore all have defined positive heights beginning at eight.",
+      "nonvacuity": "The natural shift range starts at zero and the source data already include the first eligible height eight.",
+      "quantifiers": "Every natural shift index is allowed. Adding eight gives exactly the integer source heights at least eight.",
+      "scope_and_credit": "The lower bound eight is the range inferred from Hardin’s positive indexing and order-seven formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality at source height eight uses all first seven positive counts and no zero-height term.",
+      "clause": "signed-recurrence",
+      "conclusion": "The signed coefficients for lags one through seven are 480, −60416, 1966080, 22020096, −1845493760, 22548578304 and −68719476736.",
+      "definitions": "Each a term is the same literal normalized count, and the target uses integer arithmetic for the equality.",
+      "dependencies": "The obligation uses the local count and integer coercions. The fixed TrureTuring theorem supplies the separate proof.",
+      "hypotheses": "The width, colours, corner, bonds and normalization are all enforced inside the count that occurs in every term.",
+      "nonvacuity": "The source first-seven values give data for the recurrence and the target quantifies over every eligible height.",
+      "quantifiers": "One integer equality is asserted for every natural shift, equivalently for every source height at least eight.",
+      "scope_and_credit": "Hardin authored the empirical formula. TrureTuring proves the full positive direction for the literal width-five count.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c314bada7422edc0aed449f1498b14a5d3b45df02a557a2fff5a550d3fb141aa",
+  "repository": "lean4human/L4H-20261210-131749-EFEC-HardinA233171FiveColumnDiagonalRecurrence",
+  "reviewer_operation": "site-review-lpHqrbH80m4bYgJk-LImM-DuCVtoXIvgUpdgHQy5o-c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target cover the finite grid and colour set, the literal count, the zero corner, the three constrained neighbour directions, strict row-major precedence, the positive indexing and all seven signed lags. OEIS A233171 NAME, OFFSET and FORMULA supply the full width-five obligation. The source examples and cross-references document instances and related entries, and its AUTHOR section credits R. H. Hardin.",
+  "source_digest": "050ec457cde3a11e200fd1e9d27048b6dad5b4d100067ee5b020f8879d1edfdb",
+  "target_id": "proposition"
+}
