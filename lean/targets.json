@@ -24,6 +24,30 @@
           "value": "该递推式由前七项确定所有后续项。其证明将归一化六色数组计数与精确有限转移联系起来，验证经验公式在任意足够大的行数下成立。"
         }
       },
+      "review": {
+        "boundary_cases": "Adjacent columns never wrap. Diagonal checks require a successor row, and height eight is the first height with seven positive lagged heights.",
+        "correspondence": {
+          "conclusion": "The integer equality with the seven source coefficients holds for every integer height m at least eight.",
+          "correspondence": "Fin indices realize the grid and its strict row-major order. The Finset cardinality is the literal count and setting m = n + 8 identifies every source lag.",
+          "definitions": "At positive height m the grid consists of m rows and five columns, with colour values zero through five, and a(m) is the number of legal arrays.",
+          "hypotheses": "The upper-left value is zero, equal and complementary colours are forbidden on horizontal and both diagonal bonds, and the row-major precedences apply at each occurrence.",
+          "reviewer": "site-review-lpHqrbH80m4bYgJk-LImM-DuCVtoXIvgUpdgHQy5o-c",
+          "scope": "The obligation concerns only the A233171 width-five recurrence. The A233170 and A233172 formulas concern their own widths and have separate permanent records.",
+          "source_statement": "The NAME gives the literal normalized width-five array count, OFFSET 1,1 supplies the first index, and FORMULA gives the empirical seven-lag equality."
+        },
+        "dependencies": "The target uses Mathlib finite functions and Finset cardinality with local predicates. The separate Solution.lean cites the fixed TrureTuring theorem for its proof.",
+        "domains": "Positive source heights correspond to the positive inputs of a. Colours are Fin 6, and the signed recurrence is an equality in the integers.",
+        "evidence": {
+          "audit_sha256": "e2d7e4bf91bfe645b9dfb0e3fd87d69ddd1aeefc00f0b10181b9e064e90dd656",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c314bada7422edc0aed449f1498b14a5d3b45df02a557a2fff5a550d3fb141aa"
+        },
+        "nonvacuity": "The OEIS data exhibit positive counts. Repeating the example row 0 1 2 4 2 yields legal arrays of every positive height because the vertical direction is unrestricted.",
+        "preparer": "site-publication-f1451e8ebfe0cc0fbb52542f1540d7ae26f9eb1a",
+        "reviewer": "site-review-lpHqrbH80m4bYgJk-LImM-DuCVtoXIvgUpdgHQy5o-c",
+        "source_sha256": "050ec457cde3a11e200fd1e9d27048b6dad5b4d100067ee5b020f8879d1edfdb",
+        "target_digest": "82994c34db7653978edf89c11646baba670d0af8013fd6f27c9ff3cdcb4ef28b"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "f1451e8ebfe0cc0fbb52542f1540d7ae26f9eb1a",
         "sha256": "050ec457cde3a11e200fd1e9d27048b6dad5b4d100067ee5b020f8879d1edfdb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "82994c34db7653978edf89c11646baba670d0af8013fd6f27c9ff3cdcb4ef28b"
     }
   }
