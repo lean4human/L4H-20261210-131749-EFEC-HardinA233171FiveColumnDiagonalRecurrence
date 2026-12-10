@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-131749-EFEC-HardinA233171FiveColumnDiagonalRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ be the number of admissible $n\\times 5$ arrays defined below. Prove Hardin's empirical recurrence for every integer $n\\geq 8$:\n\n$$\\begin{aligned}a(n)={}&480a(n-1)-60416a(n-2)+1966080a(n-3)\\\\&+22020096a(n-4)-1845493760a(n-5)\\\\&+22548578304a(n-6)-68719476736a(n-7).\\end{aligned}$$",
+          "title": "Hardin's OEIS A233171 recurrence for five-column diagonal pair-exclusion arrays",
+          "value": "The recurrence determines all higher counts from the first seven values. Its proof connects the normalized six-colour array enumeration to an exact finite transfer and certifies the empirical law for arbitrarily many rows."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下述条件的 $n\\times 5$ 数组数目。证明 Hardin 给出的经验递推式对每个整数 $n\\geq 8$ 都成立：\n\n$$\\begin{aligned}a(n)={}&480a(n-1)-60416a(n-2)+1966080a(n-3)\\\\&+22020096a(n-4)-1845493760a(n-5)\\\\&+22548578304a(n-6)-68719476736a(n-7).\\end{aligned}$$",
+          "title": "Hardin 的 OEIS A233171 五列对角互补色排斥数组递推猜想",
+          "value": "该递推式由前七项确定所有后续项。其证明将归一化六色数组计数与精确有限转移联系起来，验证经验公式在任意足够大的行数下成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A233171, NAME and OFFSET (1,1) define the normalized array count. FORMULA gives the order-seven recurrence labeled “Empirical”. AUTHOR credits R. H. Hardin, Dec 05 2013.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is credited as the author of OEIS A233171, dated December 5, 2013. Its FORMULA is explicitly empirical. TrureTuring's fixed Lean declaration D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233171DiagonalStrip.result proves the entire order-seven recurrence for the literal normalized counts at every height at least eight.",
+        "revision": "f1451e8ebfe0cc0fbb52542f1540d7ae26f9eb1a",
+        "sha256": "050ec457cde3a11e200fd1e9d27048b6dad5b4d100067ee5b020f8879d1edfdb"
+      },
+      "state": "preparing",
+      "target_digest": "82994c34db7653978edf89c11646baba670d0af8013fd6f27c9ff3cdcb4ef28b"
+    }
+  }
 }
